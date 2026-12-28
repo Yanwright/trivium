@@ -15,6 +15,7 @@ TAG="v$VERSION"
 APP="build/app.noindex/Trivium.app"
 ZIP="build/release/Trivium-$VERSION.zip"
 NOTES="docs/release-notes/$TAG.md"
+FIRST_OPEN="先看这里 Read Me First.txt" # 压缩包里那份放行说明，内容在 docs/first-open.txt，和 README 的安装步骤要一致
 COMMIT=$(git rev-parse HEAD)
 [[ -z "$(git status --porcelain)" ]] || fail "有没提交的改动，先提交"
 [[ -f "$NOTES" ]] || fail "没有发版说明 $NOTES"
@@ -36,11 +37,16 @@ check_app() {
 
 # 解压出来再查一遍，查的就是别人会拿到的那份。
 check_zip() {
-    rm -rf build/release/unpacked.noindex
-    ditto -x -k "$ZIP" build/release/unpacked.noindex
-    [[ "$(ls -A build/release/unpacked.noindex)" == "Trivium.app" ]] || fail "zip 里不止 Trivium.app"
-    check_app build/release/unpacked.noindex/Trivium.app
-    rm -rf build/release/unpacked.noindex
+    local out=build/release/unpacked.noindex
+    rm -rf "$out"
+    mkdir -p "$out/finder" "$out/unzip"
+    ditto -x -k "$ZIP" "$out/finder"
+    unzip -q "$ZIP" -d "$out/unzip"
+    diff -r "$out/finder" "$out/unzip" || fail "访达和命令行 unzip 解出来的不一样"
+    [[ "$(ls -A "$out/unzip" | wc -l | tr -d ' ')" == 2 ]] || fail "zip 里不止应用和说明"
+    cmp "$out/unzip/$FIRST_OPEN" docs/first-open.txt || fail "zip 里的放行说明不对"
+    check_app "$out/unzip/Trivium.app"
+    rm -rf "$out"
 }
 
 if [[ "${1:-}" == "--publish" ]]; then
@@ -58,7 +64,17 @@ check_app "$APP"
 python3 scripts/link-check.py
 mkdir -p build/release
 rm -f "build/release/Trivium-$VERSION.zip"
-ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
+# 不用 ditto：它会带上 __MACOSX，中文文件名也不标 UTF-8，有的解压软件可能显示成乱码。
+python3 - "$ZIP" "$APP" docs/first-open.txt "$FIRST_OPEN" <<'PY'
+import os, sys, zipfile
+target, app, note, name = sys.argv[1:]
+with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    for folder, folders, files in os.walk(app):
+        folders.sort()
+        for path in [folder] + [os.path.join(folder, f) for f in sorted(files)]:
+            z.write(path, os.path.relpath(path, os.path.dirname(app)))
+    z.write(note, name)
+PY
 check_zip
 shasum -a 256 "$ZIP" | tee "$ZIP.sha256"
 echo "$COMMIT" > "$ZIP.commit"

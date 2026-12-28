@@ -1,0 +1,42 @@
+Trivium：第一次打开，先看这里
+(English below)
+
+Trivium 没有经过 Apple 公证（作者没有付费开发者账号），第一次打开会被系统拦住。放行一次，以后就能正常打开。
+
+1. 把 Trivium.app 拖进「应用程序」。
+2. 双击打开一次 Trivium。弹窗说无法验证，点「完成」，别点「移到废纸篓」。
+3. 打开「系统设置 › 隐私与安全性」（macOS 27 里叫「隐私与安全」），滚到页面下方，点「仍要打开」。
+4. 再点一次「仍要打开」或「打开」，输入登录密码。
+
+找不到「仍要打开」？它只在你试着打开以后的一小时左右出现，回到第 2 步再双击一次。
+
+也可以不走第 2 到 4 步，直接在「终端」运行：
+
+    xattr -dr com.apple.quarantine /Applications/Trivium.app
+
+打开以后，在窗口里点「设为默认浏览器」并确认，规则才会生效。
+
+更多说明和反馈问题：https://github.com/Yanwright/trivium
+
+
+----------------------------------------
+
+
+Trivium: read this before you open it
+
+Trivium isn't notarized by Apple (the author has no paid developer account), so macOS blocks it the first time. You only need to allow it once.
+
+1. Move Trivium.app to Applications.
+2. Double-click Trivium. When macOS says it can't verify the app, click Done, not Move to Trash.
+3. Open System Settings › Privacy & Security, scroll down and click Open Anyway.
+4. Click Open Anyway or Open again and enter your login password.
+
+No Open Anyway button? It's only there for about an hour after you try to open the app, so go back to step 2 and double-click Trivium again.
+
+Or skip steps 2 to 4 and run this in Terminal:
+
+    xattr -dr com.apple.quarantine /Applications/Trivium.app
+
+Once it's open, click Make Default in the window and confirm, so your rules take effect.
+
+More help, and where to report problems: https://github.com/Yanwright/trivium
