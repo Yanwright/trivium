@@ -20,13 +20,14 @@ final class FakeSystem: SystemSide {
     nonisolated static let telegram = app("ru.keepcoder.Telegram", "Telegram")
     nonisolated static let wechat = app("com.tencent.xinWeChat", "微信", "/Applications/WeChat.app", ["WeChat", "weixin", "wx"])
     nonisolated static let code = app("com.microsoft.VSCode", "Visual Studio Code")
+    nonisolated static let mail = app("com.apple.mail", "邮件", "/System/Applications/Mail.app")
     nonisolated static let claude = app("com.anthropic.claudefordesktop", "Claude")
 
     init(isDefault: Bool) {
         installed = [Self.neo, Self.chrome, Self.safari]
         catalog = [
             Self.claude, Self.app("com.apple.iCal", "日历", "/System/Applications/Calendar.app"),
-            Self.app("com.apple.mail", "邮件", "/System/Applications/Mail.app"), Self.app("com.apple.Notes", "备忘录", "/System/Applications/Notes.app"),
+            Self.mail, Self.app("com.apple.Notes", "备忘录", "/System/Applications/Notes.app"),
             Self.slack, Self.telegram, Self.app("com.apple.Terminal", "终端", "/System/Applications/Utilities/Terminal.app"),
             Self.code, Self.wechat, Self.app("com.apple.MobileSMS", "信息", "/System/Applications/Messages.app"),
         ]
@@ -62,14 +63,27 @@ final class FakeSystem: SystemSide {
 
     /// 装好假数据的一份设置，规则存在临时文件夹。
     static func model(isDefault: Bool, chinese: Bool = true, rules: [(AppEntry, AppEntry)] = [(wechat, safari), (code, chrome), (slack, chrome)],
-                      change: (FakeSystem) -> Void = { _ in }) -> (SettingsModel, FakeSystem) {
+                      fallback: AppEntry = neo, change: (FakeSystem) -> Void = { _ in }) -> (SettingsModel, FakeSystem) {
         let system = FakeSystem(isDefault: isDefault)
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("trivium-fake-\(UUID().uuidString)")
         let store = RuleStore(file: folder.appendingPathComponent("rules.json"))
-        try? store.save(RuleBook(fallback: neo.ref, previousDefault: neo.ref, rules: rules.map { Rule(app: $0.0.ref, browser: $0.1.ref) }))
+        try? store.save(RuleBook(fallback: fallback.ref, previousDefault: fallback.ref, rules: rules.map { Rule(app: $0.0.ref, browser: $0.1.ref) }))
         change(system)
         let model = SettingsModel(system: system, store: store, strings: Strings(isChinese: chinese))
         try? FileManager.default.removeItem(at: folder)
         return (model, system)
+    }
+
+    /// README 用的一份：只有大家都认得的浏览器，应用名跟着语言走。
+    static func showcase(chinese: Bool) -> SettingsModel {
+        model(isDefault: true, chinese: chinese, rules: [(mail, chrome), (code, chrome), (slack, chrome)], fallback: safari) { system in
+            system.installed = [safari, chrome]
+            let english = ["com.apple.iCal": "Calendar", "com.apple.mail": "Mail", "com.apple.Notes": "Notes", "com.apple.Terminal": "Terminal",
+                           "com.tencent.xinWeChat": "WeChat", "com.apple.MobileSMS": "Messages"]
+            if !chinese {
+                for index in system.catalog.indices { system.catalog[index].name = english[system.catalog[index].id] ?? system.catalog[index].name }
+                system.catalog.sort { $0.name < $1.name }
+            }
+        }.0
     }
 }
