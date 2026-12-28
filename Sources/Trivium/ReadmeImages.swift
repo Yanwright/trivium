@@ -158,20 +158,23 @@ private struct Hero: View {
         ]
         let hub = CGPoint(x: 640, y: 270)
         let targets = [CGPoint(x: 1060, y: 158), CGPoint(x: 1060, y: 382)]
+        let routes = sources.indices.map { index in
+            let y = 66 + CGFloat(index) * 136, lane = hub.y + (CGFloat(index) - 1.5) * 20
+            let target = targets[index / 2], spread = (CGFloat(index % 2) - 0.5) * 22
+            return (y: y, inward: Wire(from: CGPoint(x: 292, y: y), to: CGPoint(x: hub.x - 84, y: lane)),
+                    outward: Wire(from: CGPoint(x: hub.x + 84, y: lane), to: CGPoint(x: target.x - 90, y: target.y + spread)))
+        }
         ZStack {
+            // 先画完所有的线，再画圆点，不然后画的线会压住前面的圆点。
+            ForEach(sources.indices, id: \.self) { index in
+                routes[index].inward.path.stroke(sources[index].1, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                routes[index].outward.path.stroke(sources[index].1, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+            }
             ForEach(sources.indices, id: \.self) { index in
                 let (app, color, t) = sources[index]
-                let y = 66 + CGFloat(index) * 136, lane = hub.y + (CGFloat(index) - 1.5) * 20
-                let target = targets[index / 2], spread = (CGFloat(index % 2) - 0.5) * 22
-                let inward = Wire(from: CGPoint(x: 292, y: y), to: CGPoint(x: hub.x - 84, y: lane))
-                let outward = Wire(from: CGPoint(x: hub.x + 84, y: lane), to: CGPoint(x: target.x - 90, y: target.y + spread))
-                Group {
-                    inward.path.stroke(color, style: StrokeStyle(lineWidth: 6, lineCap: .round))
-                    outward.path.stroke(color, style: StrokeStyle(lineWidth: 6, lineCap: .round))
-                }
-                Tile(app: app, side: 108).position(x: 220, y: y)
-                LinkChip(color: color, tone: tone, side: 40).position(inward.point(t))
-                if index % 2 == 0 { LinkChip(color: color, tone: tone, side: 40).position(outward.point(index == 0 ? 0.56 : 0.44)) }
+                Tile(app: app, side: 108).position(x: 220, y: routes[index].y)
+                LinkChip(color: color, tone: tone, side: 40).position(routes[index].inward.point(t))
+                if index % 2 == 0 { LinkChip(color: color, tone: tone, side: 40).position(routes[index].outward.point(index == 0 ? 0.56 : 0.44)) }
             }
             IconView().frame(width: 512, height: 512).scaleEffect(0.46).frame(width: 236, height: 236).position(hub)
             Tile(app: FakeSystem.chrome, side: 150).position(targets[0])
