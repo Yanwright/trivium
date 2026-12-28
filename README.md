@@ -85,7 +85,12 @@
 需要 macOS 14（Sonoma）或更新。Apple 芯片和 Intel 用同一个安装包。
 
 1. 到 [Releases](https://github.com/Yanwright/trivium/releases/latest) 下载 `Trivium-<版本>.zip`，解压后把 `Trivium.app` 拖进「应用程序」。
-2. 第一次打开会被系统拦住，因为这个包没有经过 Apple 公证（作者没有付费开发者账号）。到「系统设置 › 隐私与安全」页面下方点「仍要打开」；或者在终端运行：
+2. 第一次打开会被系统拦住，因为这个包没有经过 Apple 公证（作者没有付费开发者账号）。放行一次，以后就能正常打开：
+   1. 先双击打开一次 Trivium。弹窗说无法验证，点「完成」，别点「移到废纸篓」。
+   2. 打开「系统设置 › 隐私与安全性」（macOS 27 里叫「隐私与安全」），滚到页面下方，点「仍要打开」。
+   3. 再点一次「仍要打开」或「打开」，输入登录密码。
+
+   找不到「仍要打开」？它只在你试着打开以后的一小时左右出现，回到第 1 步再双击一次。也可以不走上面这几步，直接在终端运行：
    ```bash
    xattr -dr com.apple.quarantine /Applications/Trivium.app
    ```

@@ -85,7 +85,12 @@
 Requires macOS 14 (Sonoma) or later. One download covers both Apple silicon and Intel.
 
 1. Download `Trivium-<version>.zip` from [Releases](https://github.com/Yanwright/trivium/releases/latest), unzip it and move `Trivium.app` to Applications.
-2. macOS blocks it the first time, because the app isn't notarized by Apple (the author has no paid developer account). Click “Open Anyway” near the bottom of System Settings › Privacy & Security, or run this in Terminal:
+2. macOS blocks it the first time, because the app isn't notarized by Apple (the author has no paid developer account). You only need to allow it once:
+   1. Double-click Trivium. When macOS says it can't verify the app, click Done, not Move to Trash.
+   2. Open System Settings › Privacy & Security, scroll down and click Open Anyway.
+   3. Click Open Anyway or Open again and enter your login password.
+
+   No Open Anyway button? It's only there for about an hour after you try to open the app, so double-click Trivium again. Or skip these steps and run this in Terminal:
    ```bash
    xattr -dr com.apple.quarantine /Applications/Trivium.app
    ```
