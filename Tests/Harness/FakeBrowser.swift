@@ -1,7 +1,7 @@
 import AppKit
 
 // 自检用的「浏览器」：只把收到的链接记到旁边的 received.log，不联网，没有窗口。
-// Info.plist 里写了 BounceTo 的，收到以后再把链接交回给那个应用，模拟会来回弹的分流工具。
+// Info.plist 里写了 BounceTo 的，收到以后再把链接交回给那个应用，模拟会来回弹的同类工具。
 final class FakeBrowser: NSObject, NSApplicationDelegate {
     let bundle = Bundle.main
     func applicationWillFinishLaunching(_ notification: Notification) {

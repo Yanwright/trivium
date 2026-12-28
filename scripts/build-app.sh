@@ -1,22 +1,22 @@
 #!/bin/bash
-# 编译并拼成 build/app.noindex/Fenliu.app，用临时签名（ad-hoc），不用任何证书和私钥。
+# 编译并拼成 build/app.noindex/Trivium.app，用临时签名（ad-hoc），不用任何证书和私钥。
 #
 # 它可能正当着系统默认浏览器：先在旁边拼好，最后一步才换上去，中间不会有「默认浏览器不见了」的空当。
 # 放在 .noindex 目录里，Spotlight 不收录。签名的「指定要求」只认 Bundle ID。
-# FENLIU_UNIVERSAL=1 时编通用二进制（Apple 芯片 + Intel）。
+# TRIVIUM_UNIVERSAL=1 时编通用二进制（Apple 芯片 + Intel）。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ -z "${DEVELOPER_DIR:-}" && -d /Applications/Xcode.app ]]; then
     export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 fi
-APP_NAME=Fenliu
+APP_NAME=Trivium
 OUT="$(pwd)/build/app.noindex"
 STAGE="$(pwd)/build/stage.noindex"
 APP="$STAGE/$APP_NAME.app"
 VERSION=$(tr -d '[:space:]' < VERSION)
 BUILD_NUMBER=$(git rev-list --count HEAD 2>/dev/null || echo 1)
 ARCH_FLAGS=()
-if [[ "${FENLIU_UNIVERSAL:-0}" == "1" ]]; then ARCH_FLAGS=(--arch arm64 --arch x86_64); fi
+if [[ "${TRIVIUM_UNIVERSAL:-0}" == "1" ]]; then ARCH_FLAGS=(--arch arm64 --arch x86_64); fi
 
 echo "==> 编译（release）"
 swift build -c release --product "$APP_NAME" "${ARCH_FLAGS[@]+"${ARCH_FLAGS[@]}"}"

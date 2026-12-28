@@ -10,7 +10,7 @@ import RouterUI
 final class LinkReceiver: NSObject {
     private let model: SettingsModel
     private var loopGuard = LoopGuard()
-    private let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "fenliu", category: "links")
+    private let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "trivium", category: "links")
 
     init(model: SettingsModel) { self.model = model }
 

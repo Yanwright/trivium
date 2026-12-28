@@ -6,8 +6,8 @@ cd "$(dirname "$0")/.."
 if [[ -z "${DEVELOPER_DIR:-}" && -d /Applications/Xcode.app ]]; then
     export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 fi
-swift build --product Fenliu
-APP="$(swift build --show-bin-path)/Fenliu"
+swift build --product Trivium
+APP="$(swift build --show-bin-path)/Trivium"
 OUT="$(pwd)/build/shots"
 mkdir -p "$OUT"
 if [[ $# -gt 0 ]]; then exec "$APP" --snapshot "$OUT" --only "$1"; fi

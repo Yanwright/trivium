@@ -5,7 +5,7 @@ import RouterUI
 /// 出图和自检用的假系统：不碰真的默认浏览器设置。图标尽量用这台机器上真的，没有就是通用图标。
 @MainActor
 final class FakeSystem: SystemSide {
-    let selfID = "io.github.maxiaoyancn.fenliu"
+    let selfID = "io.github.maxiaoyancn.trivium"
     var installed: [AppEntry]
     var catalog: [AppEntry]
     var current: String
@@ -41,7 +41,7 @@ final class FakeSystem: SystemSide {
     func apps() async -> [AppEntry] { catalog }
 
     func defaultBrowsers() -> (http: AppEntry?, https: AppEntry?) {
-        let entry = current == selfID ? AppEntry(id: selfID, name: "Fenliu", url: nil) : installed.first { $0.id == current }
+        let entry = current == selfID ? AppEntry(id: selfID, name: "Trivium", url: nil) : installed.first { $0.id == current }
         return (entry, entry)
     }
 
@@ -64,7 +64,7 @@ final class FakeSystem: SystemSide {
     static func model(isDefault: Bool, chinese: Bool = true, rules: [(AppEntry, AppEntry)] = [(wechat, safari), (code, chrome), (slack, chrome)],
                       change: (FakeSystem) -> Void = { _ in }) -> (SettingsModel, FakeSystem) {
         let system = FakeSystem(isDefault: isDefault)
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("fenliu-fake-\(UUID().uuidString)")
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("trivium-fake-\(UUID().uuidString)")
         let store = RuleStore(file: folder.appendingPathComponent("rules.json"))
         try? store.save(RuleBook(fallback: neo.ref, previousDefault: neo.ref, rules: rules.map { Rule(app: $0.0.ref, browser: $0.1.ref) }))
         change(system)

@@ -2,17 +2,30 @@
 
 自动测试碰不到系统默认浏览器这个设置（会弹确认框，也会影响所有应用），所以这几步要人来点。
 
-1. 打开 `build/app.noindex/Fenliu.app`，给 Slack 选 Google Chrome，兜底留着 BrowserOS neo。
+1. 打开「应用程序」里的 Trivium（`/Applications/Trivium.app`），给 Slack 选 Google Chrome，兜底留着 BrowserOS neo。
 2. 点「设为默认浏览器」，在系统弹窗里确认。顶上应该变成绿点「正在分流」。
 3. 在 Slack 里点一条链接，应该开在 Chrome；在 Telegram 或微信里点一条，应该开在 BrowserOS neo。
 4. 按 ⌘Q 退出它，再从 Slack 点一条链接：应该照样开在 Chrome，而且不弹出设置窗口。
 5. 确认一下：在访达里双击一个 .html 文件，应该照样开在兜底浏览器（BrowserOS neo）。浏览器头一回这样打开「文稿」里的文件时，系统可能问一次要不要允许，点允许。
+
+## 注意
+
+- **有些应用的登录弹窗会改到 Safari 里。** 应用让系统弹网页窗口登录时，系统只找默认浏览器，默认浏览器不支持就用 Safari。Trivium 不支持这个，所以设为默认以后，这类登录会出现在 Safari，可能要重新登录一次。不是坏了；规则也管不到它。换回原来的默认浏览器就恢复。来由见 [spec.md](spec.md) 的「已知限制」。
+- **命令行里用 `open` 打开的链接，规则不一定套得上。** 套不上时用兜底浏览器，链接不会丢。
+- **只用「应用程序」里的那份。** `build` 目录里的会被重新编译换掉，设成默认以后链接可能打不开。
 
 ## 换回原来的浏览器
 
 打开它（在后台也是再双击一次），点「换回 BrowserOS neo」，在系统弹窗里确认。
 
 它打不开的时候：系统设置 → 桌面与程序坞 → 默认网页浏览器，选 BrowserOS neo。
+
+## 卸载
+
+1. 先照上面换回 BrowserOS neo。
+2. 按 ⌘Q 退出 Trivium。
+3. 把「应用程序」里的 Trivium 移到废纸篓。
+4. 删掉规则文件夹：访达里按 ⇧⌘G，去 `~/Library/Application Support/`，把 `io.github.maxiaoyancn.trivium` 移到废纸篓。
 
 ## 记录
 

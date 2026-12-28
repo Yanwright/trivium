@@ -12,8 +12,7 @@ public struct Strings: Sendable {
 
     private func pick(_ zh: String, _ en: String) -> String { isChinese ? zh : en }
 
-    /// 临时名，等 Neo 定。
-    public var appName: String { pick("分流", "Fenliu") }
+    public let appName = "Trivium"
 
     // 顶上的状态
     var onTitle: String { pick("正在分流", "Routing your links") }
@@ -55,9 +54,9 @@ public struct Strings: Sendable {
     func opensWith(_ app: String, _ browser: String) -> String { pick("\(app)，用 \(browser) 打开", "\(app), opens in \(browser)") }
 
     // 菜单
-    public var about: String { pick("关于\(appName)", "About \(appName)") }
-    public var hide: String { pick("隐藏\(appName)", "Hide \(appName)") }
-    public var quit: String { pick("退出\(appName)", "Quit \(appName)") }
+    public var about: String { pick("关于 \(appName)", "About \(appName)") }
+    public var hide: String { pick("隐藏 \(appName)", "Hide \(appName)") }
+    public var quit: String { pick("退出 \(appName)", "Quit \(appName)") }
     public var edit: String { pick("编辑", "Edit") }
     public var cut: String { pick("剪切", "Cut") }
     public var copy: String { pick("拷贝", "Copy") }

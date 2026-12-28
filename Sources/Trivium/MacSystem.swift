@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 /// 真的去问这台 Mac。
 @MainActor
 final class MacSystem: SystemSide {
-    let selfID = Bundle.main.bundleIdentifier ?? "io.github.maxiaoyancn.fenliu"
+    let selfID = Bundle.main.bundleIdentifier ?? "io.github.maxiaoyancn.trivium"
     private var icons: [String: NSImage] = [:]
     private static let probes = (http: URL(string: "http://example.com")!, https: URL(string: "https://example.com")!)
 

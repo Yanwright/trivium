@@ -5,9 +5,9 @@ cd "$(dirname "$0")/.."
 if [[ -z "${DEVELOPER_DIR:-}" && -d /Applications/Xcode.app ]]; then
     export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 fi
-swift build --product Fenliu
+swift build --product Trivium
 SET=$(mktemp -d)/AppIcon.iconset
-"$(swift build --show-bin-path)/Fenliu" --icon "$SET"
+"$(swift build --show-bin-path)/Trivium" --icon "$SET"
 iconutil -c icns "$SET" -o Resources/AppIcon.icns
 rm -rf "$(dirname "$SET")"
 echo "==> Resources/AppIcon.icns"

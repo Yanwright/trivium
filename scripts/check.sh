@@ -9,7 +9,7 @@ swift build --build-tests
 BIN=$(swift build --show-bin-path)
 mkdir -p build
 swift test --skip-build > build/test.log 2>&1 & TESTS=$!
-"$BIN/Fenliu" --self-check > build/self-check.log 2>&1 & UI=$!
+"$BIN/Trivium" --self-check > build/self-check.log 2>&1 & UI=$!
 STATUS=0
 wait $TESTS || STATUS=1
 wait $UI || STATUS=1
