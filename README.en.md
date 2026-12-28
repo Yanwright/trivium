@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="#install"><b>Install ›</b></a>
+  <a href="https://github.com/Yanwright/trivium/releases/latest"><b>Download ›</b></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="#faq">FAQ ›</a>
+  <a href="#install">How to install ›</a>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <a href="README.md">中文 ›</a>
 </p>
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <sub>Free and open source · Under 2 MB · Never goes online, no data collection · macOS 14 or later</sub>
+  <sub>Free and open source · 1.2 MB download · Never goes online, no data collection · Apple silicon and Intel · macOS 14 or later</sub>
 </p>
 
 <br>
@@ -82,27 +82,25 @@
 
 ## Install
 
-There is no packaged download yet, so you build it from source. You need macOS 14 or later and the full [Xcode](https://apps.apple.com/app/xcode/id497799835) (16 or later; the command line tools alone are not enough).
+Requires macOS 14 (Sonoma) or later. One download covers both Apple silicon and Intel.
 
-```bash
-git clone https://github.com/Yanwright/trivium.git
-cd trivium
-scripts/build-app.sh   # build and sign locally, no developer account needed
-scripts/install.sh     # copy it to Applications
-open /Applications/Trivium.app
-```
-
-Then, in the window:
-
-1. **Choose a fallback browser.** It starts out as your current default browser. Leave it if that's what you want.
-2. **Give a few apps their own browser.** For example, Chrome for Slack.
-3. **Click Make Default** and confirm in the system dialog. When the dot at the top turns green and says Routing your links, it's working.
+1. Download `Trivium-<version>.zip` from [Releases](https://github.com/Yanwright/trivium/releases/latest), unzip it and move `Trivium.app` to Applications.
+2. macOS blocks it the first time, because the app isn't notarized by Apple (the author has no paid developer account). Click “Open Anyway” near the bottom of System Settings › Privacy & Security, or run this in Terminal:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Trivium.app
+   ```
+3. Open it and set up three things in the window:
+   - **Fallback browser**: starts out as your current default browser. Leave it if that's what you want.
+   - **Apps with their own browser**: pick a different browser for a few apps, such as Chrome for Slack.
+   - **Make Default**: click it and confirm in the system dialog. When the dot at the top turns green and says Routing your links, it's working.
 
 Close the window and Trivium keeps running in the background. Open it again whenever you want to change a rule.
 
+**Updating**: Trivium never goes online, so it can't tell you about new versions; check Releases yourself. Press ⌘Q to quit the old version, replace it in Applications with the new one and open it. Your rules stay.
+
 **To remove it**: open Trivium, click Switch Back to …, press ⌘Q, then move it from Applications to the Trash. Your rules are in `~/Library/Application Support/io.github.maxiaoyancn.trivium`; you can delete that folder too.
 
-<sub>Developed and tested on macOS 27 with Apple silicon. It compiles for earlier systems and Intel, but has not been tried on those machines.</sub>
+<sub>Developed and tested on macOS 27 with Apple silicon. It has not been tried on Intel or earlier systems yet; if something goes wrong there, please open an <a href="https://github.com/Yanwright/trivium/issues">issue</a>.</sub>
 
 ## FAQ
 
@@ -253,12 +251,22 @@ For exact behavior and known limits, see [docs/spec.md](docs/spec.md) (Chinese).
 
 ## Development
 
+You need the full [Xcode](https://apps.apple.com/app/xcode/id497799835) (16 or later; the command line tools alone are not enough). No developer account is required.
+
+```bash
+git clone https://github.com/Yanwright/trivium.git
+cd trivium
+scripts/build-app.sh   # build and sign locally
+scripts/install.sh     # copy it to Applications
+```
+
 | Command | What it does |
 |---|---|
 | `scripts/check.sh` | Unit tests, plus an interface self-check that clicks through the window with real mouse events, off screen where you can't see it |
 | `scripts/build-app.sh` | Builds `build/app.noindex/Trivium.app`. Set `TRIVIUM_UNIVERSAL=1` for both Apple silicon and Intel |
 | `scripts/link-check.py` | Link check: real little apps send links to the packaged app, and each link must reach the right browser. About half a minute; your default browser is not changed |
 | `scripts/install.sh` | Copies it to Applications. Leaves an existing copy alone unless you add `--replace` |
+| `scripts/release.sh` | Runs the checks above and makes the release zip; add `--publish` to create the GitHub release |
 | `scripts/snapshot.sh` | Renders the interface off screen into `build/shots` |
 | `scripts/readme-images.sh` | Redraws the images on this page |
 | `scripts/make-icon.sh` | Redraws the app icon |

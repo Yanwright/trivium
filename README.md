@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="#安装"><b>安装 ›</b></a>
+  <a href="https://github.com/Yanwright/trivium/releases/latest"><b>下载最新版 ›</b></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="#常见问题">常见问题 ›</a>
+  <a href="#安装">安装说明 ›</a>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <a href="README.en.md">English ›</a>
 </p>
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <sub>免费开源 · 不到 2 MB · 不联网，不收集数据 · macOS 14 或更新</sub>
+  <sub>免费开源 · 下载约 1.2 MB · 不联网，不收集数据 · Apple 芯片和 Intel · macOS 14 或更新</sub>
 </p>
 
 <br>
@@ -82,27 +82,25 @@
 
 ## 安装
 
-现在还没有打包好的下载，要从源码装。需要 macOS 14 或更新，和完整的 [Xcode](https://apps.apple.com/app/xcode/id497799835)（16 或更新，只装命令行工具不够）。
+需要 macOS 14（Sonoma）或更新。Apple 芯片和 Intel 用同一个安装包。
 
-```bash
-git clone https://github.com/Yanwright/trivium.git
-cd trivium
-scripts/build-app.sh   # 编译，在本机签名，不用开发者账号
-scripts/install.sh     # 装进「应用程序」
-open /Applications/Trivium.app
-```
-
-然后在窗口里：
-
-1. **选兜底浏览器。** 一开始就是你现在的默认浏览器，不想换就不用动。
-2. **给几个应用单独选浏览器。** 比如 Slack 选 Chrome。
-3. **点「设为默认浏览器」**，在系统弹窗里确认。顶上变成绿点「正在分流」，就开始工作了。
+1. 到 [Releases](https://github.com/Yanwright/trivium/releases/latest) 下载 `Trivium-<版本>.zip`，解压后把 `Trivium.app` 拖进「应用程序」。
+2. 第一次打开会被系统拦住，因为这个包没有经过 Apple 公证（作者没有付费开发者账号）。到「系统设置 › 隐私与安全」页面下方点「仍要打开」；或者在终端运行：
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Trivium.app
+   ```
+3. 打开以后，在窗口里设三样：
+   - **兜底浏览器**：一开始就是你现在的默认浏览器，不想换就不用动。
+   - **单独设的应用**：给几个应用选别的浏览器，比如 Slack 选 Chrome。
+   - **设为默认浏览器**：点这个按钮，在系统弹窗里确认。顶上变成绿点「正在分流」，就开始工作了。
 
 窗口关掉以后它还在后台。想改规则，再打开一次 Trivium，窗口就回来。
 
+**更新**：Trivium 不联网，所以不会提示有新版，要自己到 Releases 看。按 ⌘Q 退出旧版，用新版替换「应用程序」里的那份再打开，规则会留着。
+
 **不想用了**：打开 Trivium，点「换回 …」，按 ⌘Q 退出，再把它从「应用程序」移到废纸篓。规则在 `~/Library/Application Support/io.github.maxiaoyancn.trivium`，可以一起删掉。
 
-<sub>在 macOS 27、Apple 芯片上开发和测试。更早的系统和 Intel 芯片能编译，还没有在真机上试过。</sub>
+<sub>在 macOS 27、Apple 芯片上开发和测试。Intel 芯片和更早的系统还没有在真机上试过，遇到问题请提 <a href="https://github.com/Yanwright/trivium/issues">Issue</a>。</sub>
 
 ## 常见问题
 
@@ -253,12 +251,22 @@ sequenceDiagram
 
 ## 开发
 
+需要完整的 [Xcode](https://apps.apple.com/app/xcode/id497799835)（16 或更新，只装命令行工具不够），不用开发者账号。
+
+```bash
+git clone https://github.com/Yanwright/trivium.git
+cd trivium
+scripts/build-app.sh   # 编译，在本机签名
+scripts/install.sh     # 装进「应用程序」
+```
+
 | 命令 | 做什么 |
 |---|---|
 | `scripts/check.sh` | 单元测试，加上界面自检（用真的鼠标事件点一遍，窗口在屏幕之外，看不见） |
 | `scripts/build-app.sh` | 编译打包到 `build/app.noindex/Trivium.app`。加 `TRIVIUM_UNIVERSAL=1` 编 Apple 芯片和 Intel 两种 |
 | `scripts/link-check.py` | 收链接自检：几个真的小应用对着打好的包发链接，看每条到没到该到的浏览器。约半分钟，不改你的默认浏览器 |
 | `scripts/install.sh` | 装进「应用程序」。已经装着的不动，换新版加 `--replace` |
+| `scripts/release.sh` | 跑完上面的检查，打成发版用的 zip；加 `--publish` 发到 GitHub Release |
 | `scripts/snapshot.sh` | 把界面离屏画成图，放到 `build/shots` |
 | `scripts/readme-images.sh` | 重画本页的图 |
 | `scripts/make-icon.sh` | 重画 App 图标 |
