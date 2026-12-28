@@ -6,6 +6,8 @@
 
 macOS 只有一个全局的默认浏览器。所以让这个 App 自己当默认浏览器：系统把链接交给它，它看是哪个应用发来的，再按规则转给真正的浏览器。平时不进 Dock，也没有菜单栏图标，没开着的时候点链接，系统会把它拉起来。
 
+本地的网页文件（.html 这些）双击或者用 `open` 打开时，也可能交到它手里。这种不看来源、不套规则，原样转给兜底浏览器。
+
 管不到的：应用自带的网页窗口、浏览器里点的链接、写死了用某个浏览器的应用。
 
 思路参考了 [Finicky](https://github.com/johnste/finicky)（MIT），没有用它的代码。
@@ -33,7 +35,7 @@ scripts/build-app.sh && open build/app.noindex/Fenliu.app
 
 ## 存了什么
 
-只有 `~/Library/Application Support/io.github.maxiaoyancn.fenliu/rules.json`，能直接打开看：兜底浏览器、原来的默认浏览器、每条规则。要手改，先退出 App。打开过的网址不存，也不写日志。
+只有 `~/Library/Application Support/io.github.maxiaoyancn.fenliu/rules.json`，能直接打开看：兜底浏览器、原来的默认浏览器、每条规则。要手改，先退出 App。打开过的网址和文件名不存，也不写日志。
 
 ## 选浏览器的顺序
 

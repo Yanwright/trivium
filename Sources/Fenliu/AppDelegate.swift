@@ -38,6 +38,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// 默认浏览器可能刚在系统设置里被改过，浏览器也可能刚装、刚删。
     func applicationDidBecomeActive(_ notification: Notification) { model.refresh() }
 
+    /// 双击或者用 open 打开的本地网页文件。
+    ///
+    /// 不用新的 application(_:open:)：实现了它，AppKit 会把网页链接也接过去，绕开我们自己的处理，就认不出来源了。
+    func application(_ sender: NSApplication, openFiles paths: [String]) {
+        receiver.openFiles(paths)
+        // 不收的文件也这么回，按惯例谁都不会弹报错。
+        sender.reply(toOpenOrPrint: paths.contains { LocalPage.accept(path: $0) != nil } ? .success : .cancel)
+    }
+
     // 默认浏览器还会收到「接力」来的网页，认不出来源，用兜底。
 
     func application(_ application: NSApplication, willContinueUserActivityWithType type: String) -> Bool {

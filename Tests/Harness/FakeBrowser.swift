@@ -12,6 +12,15 @@ final class FakeBrowser: NSObject, NSApplicationDelegate {
 
     @objc func receive(_ event: NSAppleEventDescriptor, reply: NSAppleEventDescriptor) {
         guard let text = event.paramDescriptor(forKeyword: AEKeyword(keyDirectObject))?.stringValue else { return }
+        note(text)
+    }
+
+    func application(_ sender: NSApplication, openFiles paths: [String]) {
+        paths.forEach { note("文件 " + $0) }
+        sender.reply(toOpenOrPrint: .success)
+    }
+
+    private func note(_ text: String) {
         let name = bundle.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "?"
         let line = Data(String(format: "%.3f\t%@\t%@\n", Date().timeIntervalSince1970, name, text).utf8)
         let log = bundle.bundleURL.deletingLastPathComponent().appendingPathComponent("received.log")

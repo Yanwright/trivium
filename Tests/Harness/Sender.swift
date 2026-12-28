@@ -1,6 +1,6 @@
 import AppKit
 
-// 自检用的「来源应用」：把一条或几条链接交给指定的应用，然后退出。没有窗口，不进 Dock，也不抢焦点。
+// 自检用的「来源应用」：把一条或几条链接（也可以是 file:// 的本地文件）交给指定的应用，然后退出。没有窗口，不进 Dock，也不抢焦点。
 // 用法：Sender [--via-open] <接收方 .app 的路径> <链接>…
 // --via-open：不自己发，改成跑一次 open 命令，像在终端里敲命令那样。
 var arguments = Array(CommandLine.arguments.dropFirst())
@@ -16,12 +16,13 @@ fflush(stdout)
 if usesOpen {
     let open = Process()
     open.executableURL = URL(fileURLWithPath: "/usr/bin/open")
-    open.arguments = ["-g", "-a", receiver.path] + links.map(\.absoluteString)
+    open.arguments = ["-g", "-a", receiver.path] + links.map { $0.isFileURL ? $0.path : $0.absoluteString }
     try? open.run()
 } else {
     let configuration = NSWorkspace.OpenConfiguration()
     configuration.activates = false
     configuration.addsToRecentItems = false
+    configuration.promptsUserIfNeeded = false // 故意发些打不开的，不能让系统弹报错
     NSWorkspace.shared.open(links, withApplicationAt: receiver, configuration: configuration) { _, error in
         if let error { FileHandle.standardError.write(Data("sender: \(error.localizedDescription)\n".utf8)) }
     }

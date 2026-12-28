@@ -57,6 +57,48 @@ struct StoreTests {
     }
 }
 
+@Suite("只收本地网页文件")
+struct LocalPageTests {
+    /// 在临时文件夹里建好文件再试，用完删掉。
+    private func inFolder(_ body: (String) throws -> Void) throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("router-pages-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try body(folder.path)
+    }
+
+    @Test("网页文件放行，路径一个字都不改", arguments: ["a.html", "A.HTM", "b.xhtml", "报告 #1?.html", "a.txt.html", "100%.shtml"])
+    func accepted(_ name: String) throws {
+        try inFolder { folder in
+            #expect(FileManager.default.createFile(atPath: folder + "/" + name, contents: nil))
+            let url = LocalPage.accept(path: folder + "/" + name)
+            #expect(url?.isFileURL == true && url?.path(percentEncoded: false) == folder + "/" + name)
+        }
+    }
+
+    @Test("不是网页的文件不收", arguments: ["a.txt", "a.pdf", "html", "a.html.app", "a.sh", "a.webloc", ".html"])
+    func otherKinds(_ name: String) throws {
+        try inFolder { folder in
+            #expect(FileManager.default.createFile(atPath: folder + "/" + name, contents: nil))
+            #expect(LocalPage.accept(path: folder + "/" + name) == nil)
+        }
+    }
+
+    @Test("不存在的、文件夹、断掉的替身、不是完整路径的不收")
+    func missing() throws {
+        try inFolder { folder in
+            #expect(LocalPage.accept(path: folder + "/gone.html") == nil)
+            try FileManager.default.createDirectory(atPath: folder + "/folder.html", withIntermediateDirectories: true)
+            #expect(LocalPage.accept(path: folder + "/folder.html") == nil)
+            try FileManager.default.createSymbolicLink(atPath: folder + "/broken.html", withDestinationPath: folder + "/gone.html")
+            #expect(LocalPage.accept(path: folder + "/broken.html") == nil)
+        }
+        for path in ["", "a.html", "~/a.html", "file:///tmp/a.html", "https://example.com/a.html"] {
+            #expect(LocalPage.accept(path: path) == nil)
+        }
+    }
+}
+
 @Suite("只收网页链接")
 struct WebLinkTests {
     @Test("http 和 https 放行，内容一个字都不改", arguments: [
