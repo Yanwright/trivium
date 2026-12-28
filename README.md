@@ -105,7 +105,7 @@
 
 **不想用了**：打开 Trivium，点「换回 …」，按 ⌘Q 退出，再把它从「应用程序」移到废纸篓。规则在 `~/Library/Application Support/io.github.maxiaoyancn.trivium`，可以一起删掉。
 
-<sub>在 macOS 27、Apple 芯片上开发和测试。Intel 芯片和更早的系统还没有在真机上试过，遇到问题请提 <a href="https://github.com/Yanwright/trivium/issues">Issue</a>。</sub>
+<sub>在 macOS 27、Apple 芯片上开发和测试。0.1.0 也在 macOS 15.8.3 上试过（GitHub 的虚拟机，Apple 芯片和 Intel 各一台），能打开，自检全过。macOS 14、macOS 26 和 Intel 真机还没试过，遇到问题请提 <a href="https://github.com/Yanwright/trivium/issues">Issue</a>。</sub>
 
 ## 常见问题
 

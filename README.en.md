@@ -105,7 +105,7 @@ Close the window and Trivium keeps running in the background. Open it again when
 
 **To remove it**: open Trivium, click Switch Back to …, press ⌘Q, then move it from Applications to the Trash. Your rules are in `~/Library/Application Support/io.github.maxiaoyancn.trivium`; you can delete that folder too.
 
-<sub>Developed and tested on macOS 27 with Apple silicon. It has not been tried on Intel or earlier systems yet; if something goes wrong there, please open an <a href="https://github.com/Yanwright/trivium/issues">issue</a>.</sub>
+<sub>Developed and tested on macOS 27 with Apple silicon. Version 0.1.0 also opens and passes its self-checks on macOS 15.8.3, on GitHub's virtual machines (one Apple silicon, one Intel). It has not been tried on macOS 14, macOS 26 or a physical Intel Mac yet; if something goes wrong there, please open an <a href="https://github.com/Yanwright/trivium/issues">issue</a>.</sub>
 
 ## FAQ
 
